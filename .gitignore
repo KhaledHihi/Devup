@@ -1,0 +1,66 @@
+# Environment / secrets
+.env
+.env.*
+!.env.example
+.env.github-oauth
+
+# TLS certificates
+/devops/nginx/certs/
+/devup-local-cert.pem
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Node / NestJS / React
+node_modules/
+dist/
+build/
+coverage/
+.nyc_output/
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Backups
+/backups/
+mysql_*.sql
+backup_*.sql
+*.sql.gz
+*.dump
+
+# Runtime / uploaded files
+data/
+uploads/
+tmp/
+temp/
+/apps/backend/storage/
+/storage/
+/devops/monitoring/status/data/
+
+# Docker local overrides and temporary copies
+docker-compose.override.yml
+compose.override.yaml
+*.backup
+*.bak
+*.old
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*Zone.Identifier*
+
+# Cache / TypeScript
+.cache/
+.eslintcache
+*.tsbuildinfo

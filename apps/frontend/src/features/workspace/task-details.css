@@ -1,0 +1,151 @@
+.wu-task-comments h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wu-task-comment-list {
+  list-style: none;
+  margin: 16px 0;
+  padding: 0;
+}
+
+.wu-task-comment {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px 0;
+}
+
+.wu-task-comment + .wu-task-comment {
+  border-top: 1px solid var(--wu-line);
+}
+
+.wu-task-comment-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.wu-task-comment-body header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.wu-task-comment-body header strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.wu-task-comment-body time {
+  font-size: 11px;
+  color: var(--wu-muted);
+}
+
+.wu-task-comment-body > p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 8px 0 12px;
+  line-height: 1.65;
+}
+
+.wu-task-comment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.wu-task-comment-body .wu-task-comment-actions {
+  justify-content: flex-start;
+}
+
+.wu-task-comments .wu-comment-form {
+  display: grid;
+  gap: 0;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--wu-line);
+  border-radius: 12px;
+  background: var(--wu-surface-soft);
+}
+
+.wu-task-comments textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+.devup-design .workspace-app .wu-task-inspector button.wu-button--danger {
+  color: var(--wu-red, #c74768) !important;
+  background: color-mix(in srgb, var(--wu-red, #c74768) 10%, var(--wu-surface));
+  border-color: color-mix(in srgb, var(--wu-red, #c74768) 50%, var(--wu-line));
+}
+
+.devup-design .workspace-app .wu-task-inspector button.wu-button--danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--wu-red, #c74768) 18%, var(--wu-surface));
+}
+
+.devup-design .wu-task-drawer .wu-drawer-head {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.devup-design .wu-task-drawer .wu-drawer-head > div:first-child {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.devup-design .wu-task-drawer .wu-dialog-head-actions {
+  flex: 0 0 auto;
+}
+
+.devup-design .wu-task-toolbar,
+.devup-design .wu-task-toolbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.devup-design .wu-task-toolbar {
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.devup-design .wu-task-toolbar-actions {
+  margin-left: auto;
+}
+
+.devup-design .wu-task-drawer .wu-task-action {
+  gap: 7px;
+  min-height: 36px;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
+.devup-design .wu-task-action[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--wu-violet) 40%, var(--wu-line));
+  background: var(--wu-violet-soft);
+  color: var(--wu-violet);
+}
+
+.devup-design .wu-task-drawer .wu-drawer-head > .wu-icon-button {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--wu-line);
+  border-radius: 10px;
+  background: var(--wu-surface);
+}
+
+@media (max-width: 600px) {
+  .devup-design .wu-task-drawer :is(.wu-task-action, .wu-drawer-head > .wu-icon-button) {
+    min-height: 44px;
+  }
+  .devup-design .wu-task-drawer .wu-drawer-head > .wu-icon-button {
+    width: 44px;
+  }
+}
