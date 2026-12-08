@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
+import { apiOrigin } from '../../shared/api-url';
 import { jsonRequest, workspaceRequest } from './workspace-api';
 
 type Conversation = {
@@ -239,7 +240,11 @@ export function useWorkspaceChat(
     setNotices([]);
 
     const seen = new Set<string>();
-    const socket = io({ auth: { token }, autoConnect: false, upgrade: false });
+    const socket = io(apiOrigin || undefined, {
+      auth: { token },
+      autoConnect: false,
+      upgrade: false,
+    });
     const connectTimer = window.setTimeout(() => socket.connect(), 0);
 
     const poll = () => {

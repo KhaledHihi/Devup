@@ -1,4 +1,5 @@
 import { LanguageSelector } from '../../shared/i18n/LanguageSelector';
+import { apiUrl } from '../../shared/api-url';
 import HeroFlow from './HeroFlow';
 import { MotionPreference } from './motion-preference';
 import { i18nText } from '../../shared/i18n/ui';
@@ -95,7 +96,7 @@ export function LandingPage() {
 
       if (!token) return;
 
-      void fetch('/api/auth/profile', {
+      void fetch(apiUrl('/api/auth/profile'), {
         cache: 'no-store',
         headers: { Authorization: 'Bearer ' + token },
         signal: controller.signal,

@@ -3,6 +3,7 @@ import { useFriendRequestNotices } from './workspace/useFriendRequestNotices';
 import { useFeedbackToast, useToasts } from '../shared/notifications/ToastProvider';
 import { ToastViewport } from '../shared/notifications/ToastViewport';
 import { i18nError, i18nLabel, i18nText } from '../shared/i18n/ui';
+import { apiUrl } from '../shared/api-url';
 import { Button, IconButton, Input, Textarea } from '../shared/ui';
 import {
   Archive,
@@ -383,7 +384,7 @@ export function WorkspaceApp({ workspaceId }: { workspaceId: string }) {
 
     const controller = new AbortController();
 
-    void fetch('/api/auth/profile', {
+    void fetch(apiUrl('/api/auth/profile'), {
       cache: 'no-store',
       headers: { Authorization: `Bearer ${token}` },
       signal: controller.signal,

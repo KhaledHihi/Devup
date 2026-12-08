@@ -1,11 +1,14 @@
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import { corsOrigins } from './cors';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     rawBody: true,
   });
+
+  if (corsOrigins.length) app.enableCors({ origin: corsOrigins });
 
   app.useGlobalPipes(
     new ValidationPipe({

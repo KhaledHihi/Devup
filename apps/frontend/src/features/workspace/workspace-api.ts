@@ -1,4 +1,5 @@
 import { getLocale } from '../../shared/i18n/locale';
+import { apiUrl } from '../../shared/api-url';
 import { useEffect, useState } from 'react';
 import { assertCurrentSession, signOut } from '../auth/session';
 import { notifyWorkspaceChange, useWorkspaceSync } from './workspace-sync';
@@ -32,7 +33,7 @@ export async function workspaceRequest(
 
   headers.set('Authorization', 'Bearer ' + token);
 
-  const response = await fetch('/api/' + path, { ...options, headers });
+  const response = await fetch(apiUrl('/api/' + path), { ...options, headers });
 
   assertCurrentSession(token);
 

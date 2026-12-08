@@ -11,11 +11,14 @@ import {
 import type { Server, Socket } from 'socket.io';
 
 import { UserStatus } from '../../../database/enums/database.enums';
+import { corsOrigins } from '../../../cors';
 import { UsersService } from '../../users/services/users.service';
 import { WorkspacesService } from '../../workspaces/services/workspaces.service';
 import { ChatMessageResponseDto } from '../dto/chat-message-response.dto';
 
-@WebSocketGateway()
+@WebSocketGateway({
+  cors: { origin: corsOrigins.length ? corsOrigins : false },
+})
 export class WorkspaceChatGateway
   implements OnGatewayConnection, OnModuleInit, OnModuleDestroy
 {

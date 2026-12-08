@@ -1,9 +1,12 @@
 import { WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
 import type { Server } from 'socket.io';
 
+import { corsOrigins } from '../../../cors';
 import { DirectMessageResponseDto } from '../dto/direct-message-response.dto';
 
-@WebSocketGateway()
+@WebSocketGateway({
+  cors: { origin: corsOrigins.length ? corsOrigins : false },
+})
 export class DirectChatGateway {
   @WebSocketServer()
   private server!: Server;

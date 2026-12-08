@@ -1,4 +1,5 @@
 import { i18nText } from '../shared/i18n/ui';
+import { apiUrl } from '../shared/api-url';
 import { useLocalizedValidation } from '../shared/i18n/useLocalizedValidation';
 import { useLanguage } from '../shared/i18n/LanguageProvider';
 import {
@@ -329,7 +330,7 @@ export function AccountRecovery({ mode }: { mode: 'request' | 'reset' | 'verify'
 
     const controller = new AbortController();
 
-    fetch('/api/auth/profile', {
+    fetch(apiUrl('/api/auth/profile'), {
       cache: 'no-store',
       headers: { Authorization: 'Bearer ' + token },
       signal: controller.signal,
@@ -739,7 +740,7 @@ export function FirstRun({ step }: { step: 'avatar' | 'email' }) {
 
     const controller = new AbortController();
 
-    void fetch('/api/auth/profile', {
+    void fetch(apiUrl('/api/auth/profile'), {
       cache: 'no-store',
       headers: { Authorization: 'Bearer ' + token },
       signal: controller.signal,
@@ -778,7 +779,7 @@ export function FirstRun({ step }: { step: 'avatar' | 'email' }) {
     setAvatarError('');
 
     try {
-      const response = await fetch('/api/users/' + encodeURIComponent(profile.id), {
+      const response = await fetch(apiUrl('/api/users/' + encodeURIComponent(profile.id)), {
         method: 'PATCH',
         headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
         body: JSON.stringify(avatar),

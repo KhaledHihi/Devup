@@ -1,6 +1,7 @@
 import { isCurrentSession, signOut } from '../auth/session';
 import { notifyWorkspaceChange } from './workspace-sync';
 import { WorkspaceRequestError, type WorkspaceFile } from './workspace-api';
+import { apiUrl } from '../../shared/api-url';
 
 export const uploadLimit = 10 * 1024 * 1024;
 
@@ -72,7 +73,7 @@ export async function uploadWorkspaceFile(
 
     const abort = () => request.abort();
 
-    request.open('POST', '/api/' + path);
+    request.open('POST', apiUrl('/api/' + path));
     request.setRequestHeader('Authorization', 'Bearer ' + token);
     request.responseType = 'json';
     request.upload.onprogress = (event) => {

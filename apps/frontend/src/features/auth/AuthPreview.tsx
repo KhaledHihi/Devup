@@ -1,4 +1,5 @@
 import { i18nText } from '../../shared/i18n/ui';
+import { apiUrl } from '../../shared/api-url';
 import { useLocalizedValidation } from '../../shared/i18n/useLocalizedValidation';
 import { useLanguage } from '../../shared/i18n/LanguageProvider';
 import {
@@ -120,7 +121,7 @@ export function AuthPreview({ mode: initialMode }: AuthPreviewProps) {
     setTwoFactorNotice('');
 
     try {
-      const response = await fetch('/api/auth/login/2fa', {
+      const response = await fetch(apiUrl('/api/auth/login/2fa'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ twoFactorToken, code }),
@@ -186,7 +187,7 @@ export function AuthPreview({ mode: initialMode }: AuthPreviewProps) {
       const payload = signingUp
         ? { username: username.trim(), email: email.trim(), password }
         : { email: email.trim(), password };
-      const response = await fetch(`/api/auth/${currentMode}`, {
+      const response = await fetch(apiUrl(`/api/auth/${currentMode}`), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -240,7 +241,7 @@ export function AuthPreview({ mode: initialMode }: AuthPreviewProps) {
 
       // Automatically sign in after registration
       try {
-        const login = await fetch('/api/auth/login', {
+        const login = await fetch(apiUrl('/api/auth/login'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: email.trim(), password }),
@@ -381,7 +382,7 @@ export function AuthPreview({ mode: initialMode }: AuthPreviewProps) {
                     setErrorMessage('');
                     setTwoFactorNotice('');
 
-                    const res = await fetch('/api/auth/login/2fa/resend', {
+                    const res = await fetch(apiUrl('/api/auth/login/2fa/resend'), {
                       method: 'POST',
                       headers: { 'Content-Type': 'application/json' },
                       body: JSON.stringify({ twoFactorToken }),

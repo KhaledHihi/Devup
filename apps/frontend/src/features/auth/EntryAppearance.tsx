@@ -1,4 +1,5 @@
 import { isCurrentSession } from './session-identity';
+import { apiUrl } from '../../shared/api-url';
 import { ToastViewport } from '../../shared/notifications/ToastViewport';
 import { Monitor, Moon, Sun } from 'lucide-react';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
@@ -35,7 +36,7 @@ export function EntryAppearance({ children }: { children: ReactNode }) {
 
     const controller = new AbortController();
 
-    void fetch('/api/auth/profile', {
+    void fetch(apiUrl('/api/auth/profile'), {
       cache: 'no-store',
       headers: { Authorization: 'Bearer ' + token },
       signal: controller.signal,

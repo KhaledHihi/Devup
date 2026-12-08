@@ -95,6 +95,28 @@ curl --cacert devops/nginx/certs/fullchain.pem https://localhost/health
 
 Grafana uses the administrator credentials from `.env`. In DevUP, create an account and a workspace. Use a second account to try invitations, friendship, task assignment, and messaging.
 
+### Deploy the frontend to Vercel
+
+The root `vercel.json` builds the Vite frontend from `apps/frontend` and serves
+client-side routes from the SPA entry point. In Vercel, import this repository
+with the repository root (`.`) as the Root Directory and add:
+
+| Variable | Value |
+|---|---|
+| `VITE_API_ORIGIN` | The HTTPS origin of a separately hosted DevUP backend, for example `https://api.example.com` (no path) |
+
+Set this variable for both Production and Preview deployments. The backend must
+expose the Nest routes at its root (for example `/auth/profile`); the frontend
+maps its `/api/...` requests to those routes. Configure the backend with
+`CORS_ORIGINS=https://devupteam.vercel.app` (add any Vercel preview origins you
+use) and `GITHUB_OAUTH_FRONTEND_URL=https://devupteam.vercel.app`. Register
+`GITHUB_OAUTH_CALLBACK_URL` with GitHub as the backend's HTTPS `/github/callback`
+URL.
+
+Vercel hosts the static frontend only. Keep the NestJS API, MySQL database,
+uploaded-file storage, and Socket.IO on infrastructure that supports persistent
+services and storage; this backend is not a Vercel serverless deployment.
+
 ### Backup and restore
 
 The backup worker runs after migrations, takes a snapshot at startup, and repeats every 24 hours. Completed snapshots contain a MySQL archive named `mysql.tgz` and a `files/` copy of uploaded files under `backups/<timestamp>/`. Timestamped folders have seven-day local retention.

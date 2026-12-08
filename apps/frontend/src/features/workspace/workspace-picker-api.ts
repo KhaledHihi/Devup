@@ -1,4 +1,5 @@
 import { assertCurrentSession, SessionExpired } from '../auth/session';
+import { apiUrl } from '../../shared/api-url';
 
 export type Workspace = {
   id: string;
@@ -14,7 +15,7 @@ export async function workspacePickerRequest<T>(
   method = 'GET',
   body?: object,
 ): Promise<T> {
-  const response = await fetch('/api/' + path, {
+  const response = await fetch(apiUrl('/api/' + path), {
     method,
     headers: {
       Authorization: 'Bearer ' + token,

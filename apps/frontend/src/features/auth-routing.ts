@@ -1,4 +1,5 @@
 import { assertCurrentSession, explicitLogoutKey, sessionKey } from './auth/session-identity';
+import { apiUrl } from '../shared/api-url';
 
 export function safeWorkspaceDestination(value: string | null) {
   if (!value || !value.startsWith('/') || value.startsWith('//') || value.includes('\\'))
@@ -39,7 +40,7 @@ export async function resolveWorkspaceDestination(value: string, token: string) 
   const previousToken = sessionStorage.getItem(sessionKey);
 
   try {
-    const response = await fetch('/api/workspaces/' + encodeURIComponent(workspaceId), {
+    const response = await fetch(apiUrl('/api/workspaces/' + encodeURIComponent(workspaceId)), {
       cache: 'no-store',
       headers: { Authorization: 'Bearer ' + token },
     });
@@ -74,7 +75,7 @@ export async function accountRequest<T = void>(
   token?: string | null,
   method: 'POST' | 'PATCH' = 'POST',
 ): Promise<T> {
-  const response = await fetch('/api/auth/' + path, {
+  const response = await fetch(apiUrl('/api/auth/' + path), {
     method,
     headers: {
       ...(body && { 'Content-Type': 'application/json' }),

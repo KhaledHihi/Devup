@@ -1,4 +1,5 @@
 import { useFeedbackToast } from '../shared/notifications/ToastProvider';
+import { apiUrl } from '../shared/api-url';
 import { i18nText } from '../shared/i18n/ui';
 import { getLocale } from '../shared/i18n/locale';
 import { useLanguage } from '../shared/i18n/LanguageProvider';
@@ -294,7 +295,9 @@ export function WorkspacePicker({ workspaceId }: { workspaceId?: string }) {
 
     try {
       const response = await fetch(
-        `/api/workspaces/${encodeURIComponent(transferTarget.id)}/owner/${encodeURIComponent(selectedNewOwner)}`,
+        apiUrl(
+          `/api/workspaces/${encodeURIComponent(transferTarget.id)}/owner/${encodeURIComponent(selectedNewOwner)}`,
+        ),
         {
           method: 'PATCH',
           headers: { Authorization: `Bearer ${token}` },
@@ -344,7 +347,7 @@ export function WorkspacePicker({ workspaceId }: { workspaceId?: string }) {
 
     try {
       const response = await fetch(
-        `/api/workspaces/${encodeURIComponent(leaveTarget.id)}/membership`,
+        apiUrl(`/api/workspaces/${encodeURIComponent(leaveTarget.id)}/membership`),
         {
           method: 'DELETE',
           headers: { Authorization: `Bearer ${token}` },
@@ -395,10 +398,13 @@ export function WorkspacePicker({ workspaceId }: { workspaceId?: string }) {
     setDeleteError('');
 
     try {
-      const response = await fetch(`/api/workspaces/${encodeURIComponent(deleteTarget.id)}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const response = await fetch(
+        apiUrl(`/api/workspaces/${encodeURIComponent(deleteTarget.id)}`),
+        {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${token}` },
+        },
+      );
 
       if (response.status === 401) {
         signOut(true);
